@@ -1,0 +1,69 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<div class="auth-page">
+    <div class="auth-card card-glass" data-aos="fade-up">
+        <div class="auth-header">
+            <i class="fa-solid fa-utensils"></i>
+            <h1>Welcome Back</h1>
+            <p>Sign in to your BiteHub account</p>
+        </div>
+
+        <% if (error) { %>
+        <div class="flash flash-error" data-aos="slide-up">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span><%= error %></span>
+        </div>
+        <% } %>
+
+        <form action="/user-login" method="POST" class="auth-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" class="form-control has-icon" required autocomplete="email" placeholder="you@example.com" value="<%= formData?.email || '' %>">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" class="form-control has-icon" required autocomplete="current-password" placeholder="••••••••">
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-solid fa-eye"></i></button>
+                </div>
+            </div>
+            <div class="form-options">
+                <label class="remember">
+                    <input type="checkbox" name="remember"> Remember me
+                </label>
+                <a href="#" class="text-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+        </form>
+
+        <p class="auth-footer">Don't have an account? <a href="/user-register">Create one</a></p>
+    </div>
+</div>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+    // Password toggle
+    document.querySelectorAll('.password-toggle').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const input = this.previousElementSibling;
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+    });
+</script>
+<% }) -%>

@@ -1,0 +1,95 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<div class="auth-page">
+    <div class="auth-card card-glass" data-aos="fade-up">
+        <div class="auth-header">
+            <i class="fa-solid fa-utensils"></i>
+            <h1>Create Account</h1>
+            <p>Join BiteHub and start ordering</p>
+        </div>
+
+        <% if (error) { %>
+        <div class="flash flash-error" data-aos="slide-up">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span><%= error %></span>
+        </div>
+        <% } %>
+
+        <form action="/user-register" method="POST" class="auth-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="name" name="name" class="form-control has-icon" required autocomplete="name" placeholder="John Doe" value="<%= formData?.name || '' %>">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-phone input-icon"></i>
+                        <input type="tel" id="mobile" name="mobile" class="form-control has-icon" required autocomplete="tel" placeholder="+91 98765 43210" value="<%= formData?.mobile || '' %>">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" class="form-control has-icon" required autocomplete="email" placeholder="you@example.com" value="<%= formData?.email || '' %>">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-location-dot input-icon"></i>
+                    <textarea id="address" name="address" class="form-control has-icon" required autocomplete="street-address" placeholder="123 Main St, City, State" rows="2"><%= formData?.address || '' %></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" name="password" class="form-control has-icon" required autocomplete="new-password" placeholder="••••••••" minlength="8">
+                        <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control has-icon" required autocomplete="new-password" placeholder="••••••••">
+                        <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Create Account</button>
+        </form>
+
+        <p class="auth-footer">Already have an account? <a href="/user-login">Sign in</a></p>
+    </div>
+</div>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+    document.querySelectorAll('.password-toggle').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const input = this.previousElementSibling;
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+    });
+</script>
+<% }) -%>

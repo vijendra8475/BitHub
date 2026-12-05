@@ -1,0 +1,44 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<div class="order-success">
+    <div class="success-card card-glass" data-aos="zoom-in">
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <h1>Order Placed!</h1>
+        <p class="order-id">Order ID: <strong><%= order.id %></strong></p>
+        <p>Thank you for your order. We've received it and will start preparing right away.</p>
+
+        <div class="order-details">
+            <div class="detail-row">
+                <span>Items</span>
+                <strong><%= order.items %></strong>
+            </div>
+            <div class="detail-row">
+                <span>Total</span>
+                <strong>₹<%= Number(order.total).toFixed(2) %></strong>
+            </div>
+            <div class="detail-row">
+                <span>Status</span>
+                <span class="status-badge <%= order.status %>"><%= order.status %></span>
+            </div>
+            <% if (order.instruction) { %>
+            <div class="detail-row">
+                <span>Instructions</span>
+                <strong><%= order.instruction %></strong>
+            </div>
+            <% } %>
+        </div>
+
+        <a href="/home" class="btn btn-primary btn-block btn-lg">Back to Home</a>
+    </div>
+</div>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+</script>
+<% }) -%>

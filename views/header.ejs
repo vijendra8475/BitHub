@@ -1,0 +1,265 @@
+<style>
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-login,
+.btn-logout {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-login {
+    background: #e9632e;
+    color: #ffffff;
+    border: 1px solid #e9632e;
+}
+
+.btn-login:hover {
+    background: #c94b1c;
+    border-color: #c94b1c;
+    color: #ffffff;
+}
+
+.btn-logout {
+    background: #ffffff;
+    color: #e9632e;
+    border: 1px solid #e9632e;
+}
+
+.btn-logout:hover {
+    background: #fff0e7;
+    color: #c94b1c;
+}
+
+@media (max-width: 600px) {
+    .auth-buttons {
+        gap: 7px;
+    }
+
+    .btn-login,
+    .btn-logout {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 270px;
+    height: 42px;
+    padding: 4px 5px 4px 13px;
+    border: 1px solid #eeeae4;
+    border-radius: 10px;
+    background: #fbf8f3;
+}
+
+.header-search i {
+    color: #777;
+}
+
+.header-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #222;
+    font-size: 12px;
+}
+
+.header-search button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #e9632e;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.header-search button:hover {
+    background: #c94c20;
+}
+
+@media (max-width: 760px) {
+    .header-search {
+        width: 100%;
+        order: 4;
+    }
+}
+
+.nav-links a.active {
+    color: #e9632e;
+    text-shadow:
+        0 0 5px rgba(233, 99, 46, 0.5),
+        0 0 12px rgba(233, 99, 46, 0.35);
+    font-weight: 800;
+}
+
+/* Active navigation links */
+.nav-links a.active,
+.auth-buttons a.active {
+    color: #e9632e;
+    font-weight: 800;
+    text-shadow:
+        0 0 6px rgba(233, 99, 46, 0.65),
+        0 0 14px rgba(233, 99, 46, 0.4);
+}
+
+/* Active cart button */
+.cart-btn.active {
+    background: #e9632e;
+    color: white;
+    box-shadow:
+        0 0 10px rgba(233, 99, 46, 0.55),
+        0 0 22px rgba(233, 99, 46, 0.3);
+}
+
+/* Smooth transition */
+.nav-links a,
+.auth-buttons a,
+.cart-btn {
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+</style>
+
+<header class="navbar">
+        <div class="nav-inner">
+
+            <a href="/home/<%= id %>" class="brand">
+                <i class="fa fa-cutlery brand-icon"></i>
+                <span class="brand-text">
+                    <strong>BiteHub</strong>
+                    <small>RESTAURANT</small>
+                </span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                
+<ul class="nav-links" id="navLinks">
+
+    <li>
+        <a href="/home/<%= id %>"
+           class="<%= currentPath.startsWith('/home/') ? 'active' : '' %>">
+            Home
+        </a>
+    </li>
+
+    <li>
+        <a href="/veg/<%= id %>"
+           class="<%= currentPath.startsWith('/veg/') ? 'active' : '' %>">
+            Veg
+        </a>
+    </li>
+
+    <li>
+        <a href="/nonveg/<%= id %>"
+           class="<%= currentPath.startsWith('/nonveg/') ? 'active' : '' %>">
+            Non-Veg
+        </a>
+    </li>
+
+    <li>
+        <a href="/milkshakes/<%= id %>"
+           class="<%= currentPath.startsWith('/milkshakes/') ? 'active' : '' %>">
+            Milkshakes
+        </a>
+    </li>
+
+    <li>
+        <a href="/juices/<%= id %>"
+           class="<%= currentPath.startsWith('/juices/') ? 'active' : '' %>">
+            Juices
+        </a>
+    </li>
+
+    <li>
+        <a href="/cakes/<%= id %>"
+           class="<%= currentPath.startsWith('/cakes/') ? 'active' : '' %>">
+            Cakes
+        </a>
+    </li>
+
+</ul>
+            </nav>
+
+            <div class="nav-actions">
+
+                            
+            
+<form action="/search/<%= id %>" method="GET" class="header-search">
+    <input
+        type="search"
+        name="q"
+        placeholder="Search dishes..."
+        aria-label="Search all dishes"
+        required
+    />
+    <button type="submit">Search</button>
+</form>
+
+
+
+
+                <a href="/cart/<%= id %>"
+   class="cart-btn <%= currentPath.startsWith('/cart/') ? 'active' : '' %>">
+
+    <i class="fa fa-shopping-cart"></i>
+    My Cart
+
+</a>
+
+<button class="icon-btn mobile-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+
+    <i class="fa fa-bars"></i>
+
+</button>
+
+<div class="auth-buttons">
+
+    <% if (currentUser && currentUser.role === 'user') { %>
+
+        <a href="/orders/<%= currentUser.id %>"
+           class="<%= currentPath.startsWith('/orders/') ? 'active' : '' %>">
+            My Orders
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    <% } else { %>
+
+        <a href="/user-login"
+           class="<%= currentPath === '/user-login' ? 'active' : '' %>">
+            Login
+        </a>
+
+    <% } %>
+
+</div>
+            </div>
+
+        </div>
+    </header>

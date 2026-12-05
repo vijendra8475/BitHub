@@ -1,0 +1,103 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<section class="page-header container" data-aos="fade-up">
+    <h1>Admin Dashboard</h1>
+    <p>Manage orders and keep your kitchen running smoothly.</p>
+</section>
+
+<main class="container">
+    <!-- Stats -->
+    <div class="stats-grid" data-aos="fade-up">
+        <div class="stat-card card-glass">
+            <div class="stat-icon orange"><i class="fa-solid fa-receipt"></i></div>
+            <div class="stat-info"><span>Total Orders</span><strong><%= stats.total %></strong></div>
+        </div>
+        <div class="stat-card card-glass">
+            <div class="stat-icon red"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-info"><span>Pending</span><strong><%= stats.pending %></strong></div>
+        </div>
+        <div class="stat-card card-glass">
+            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-info"><span>Accepted</span><strong><%= stats.accepted %></strong></div>
+        </div>
+        <div class="stat-card card-glass">
+            <div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+            <div class="stat-info"><span>Rejected</span><strong><%= stats.rejected %></strong></div>
+        </div>
+        <div class="stat-card card-glass">
+            <div class="stat-icon" style="background: var(--color-cream); color: var(--color-text-muted);"><i class="fa-solid fa-ban"></i></div>
+            <div class="stat-info"><span>Cancelled</span><strong><%= stats.cancelled %></strong></div>
+        </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <section class="admin-orders" data-aos="fade-up">
+        <div class="section-heading">
+            <h2>Recent Orders</h2>
+            <span><%= recentOrders.length %> order(s)</span>
+        </div>
+
+        <% if (!recentOrders.length) { %>
+        <div class="empty-state card-glass">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <h2>No Orders Yet</h2>
+            <p>New customer orders will appear here.</p>
+        </div>
+        <% } else { %>
+        <div class="orders-list">
+            <% recentOrders.forEach(function(order) { %>
+            <article class="order-card card-glass">
+                <div class="order-top">
+                    <div>
+                        <span class="order-id-label">Order ID</span>
+                        <div class="order-id"><%= order.id %></div>
+                    </div>
+                    <span class="status <%= order.status %>">
+                        <i class="fa-solid fa-<%= order.status === 'pending' ? 'clock' : (order.status === 'accepted' ? 'circle-check' : 'circle-xmark') %>"></i>
+                        <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                    </span>
+                </div>
+                <div class="order-content">
+                    <div class="section-label">Customer</div>
+                    <div class="detail-grid">
+                        <div class="detail"><i class="fa-solid fa-user"></i><div><span>Name</span><strong><%= order.customer_name %></strong></div></div>
+                        <div class="detail"><i class="fa-solid fa-envelope"></i><div><span>Email</span><strong><%= order.email %></strong></div></div>
+                        <div class="detail"><i class="fa-solid fa-phone"></i><div><span>Mobile</span><strong><%= order.mobile %></strong></div></div>
+                        <div class="detail"><i class="fa-solid fa-location-dot"></i><div><span>Address</span><strong><%= order.address %></strong></div></div>
+                    </div>
+                    <div class="section-label">Items</div>
+                    <div class="items"><%= order.items %></div>
+                    <div class="price-box"><span>Total</span><strong>₹<%= Number(order.total).toFixed(2) %></strong></div>
+                    <% if (order.instruction) { %>
+                    <div class="instruction"><strong>Instructions:</strong> <%= order.instruction %></div>
+                    <% } %>
+                </div>
+                <div class="order-footer">
+                    <% if (order.status === 'pending') { %>
+                    <form action="/admin/orders/<%= order.id %>/status" method="POST" style="display:inline">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="status" value="accepted">
+                        <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Accept this order?')"><i class="fa-solid fa-check"></i> Accept</button>
+                    </form>
+                    <form action="/admin/orders/<%= order.id %>/status" method="POST" style="display:inline">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="status" value="rejected">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Reject this order?')"><i class="fa-solid fa-xmark"></i> Reject</button>
+                    </form>
+                    <% } %>
+                </div>
+            </article>
+            <% }) %>
+        </div>
+        <% } %>
+    </section>
+</main>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+</script>
+<% }) -%>

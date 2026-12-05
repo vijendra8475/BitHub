@@ -1,0 +1,128 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<section class="page-header container" data-aos="fade-up">
+    <h1>Your Cart</h1>
+    <p>Review your delicious picks before placing your order.</p>
+</section>
+
+<main class="container">
+    <% if (!items.length) { %>
+    <section class="cart-empty card-glass" data-aos="fade-up">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <h2>Your cart is looking a little empty</h2>
+        <p>Add your favourite dishes and they'll appear here.</p>
+        <a href="/menu/veg" class="btn btn-primary">Explore the Menu</a>
+    </section>
+    <% } else { %>
+    <form action="/orders" method="POST" id="cartForm">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="cart-layout">
+            <section class="cart-panel card-glass" data-aos="fade-right">
+                <div class="panel-heading">
+                    <h2>Cart Items</h2>
+                    <span class="item-count"><%= totalItems %> item(s)</span>
+                </div>
+                <% items.forEach(function(item) { %>
+                <article class="food-item" data-aos="fade-up">
+                    <div>
+                        <% if (item.img) { %>
+                        <img class="food-image" src="/image/<%= item.category === 'veg' ? 'veg/image/' : (item.category === 'nonveg' ? 'nonveg/' : (item.category === 'milkshake' ? 'milkshakes/' : (item.category === 'juice' ? 'juices/' : 'cakes/'))) %><%= item.img %>" alt="<%= item.item %>" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                        <div class="image-placeholder" style="display:none"><i class="fa-solid fa-utensils"></i></div>
+                        <% } else { %>
+                        <div class="image-placeholder"><i class="fa-solid fa-utensils"></i></div>
+                        <% } %>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-top">
+                            <div>
+                                <h3 class="food-name"><%= item.item %></h3>
+                                <span class="category-tag"><%= item.category %></span>
+                            </div>
+                            <div class="line-total">₹<%= Number(item.price) * Number(item.quantity) %></div>
+                        </div>
+                        <p class="food-description"><%= item.des || 'Freshly prepared and ready to enjoy.' %></p>
+                        <div class="food-bottom">
+                            <div class="unit-price">Unit price: <strong>₹<%= item.price %></strong></div>
+                            <div class="quantity">
+                                <button type="button" class="qty-btn" data-action="dec" data-cart-id="<%= item.cart_id %>" aria-label="Decrease">−</button>
+                                <span class="qty-value" data-cart-id="<%= item.cart_id %>"><%= item.quantity %></span>
+                                <button type="button" class="qty-btn" data-action="inc" data-cart-id="<%= item.cart_id %>" aria-label="Increase">+</button>
+                            </div>
+                        </div>
+                        <button type="button" class="remove-link" data-cart-id="<%= item.cart_id %>" aria-label="Remove <%= item.item %>">
+                            <i class="fa-regular fa-trash-can"></i> Remove
+                        </button>
+                    </div>
+                </article>
+                <% }) %>
+            </section>
+
+            <aside class="summary card-glass" data-aos="fade-left">
+                <h2>Order Summary</h2>
+                <div class="summary-row"><span>Total unique dishes</span><strong><%= items.length %></strong></div>
+                <div class="summary-row"><span>Total quantity</span><strong><%= totalItems %></strong></div>
+                <div class="summary-row"><span>Subtotal</span><strong>₹<%= totalPrice.toFixed(2) %></strong></div>
+                <div class="summary-row"><span>Delivery fee</span><strong>Calculated at checkout</strong></div>
+                <hr class="summary-divider">
+                <div class="summary-row summary-total"><span>Food total</span><strong>₹<%= totalPrice.toFixed(2) %></strong></div>
+                <label class="instructions-label" for="ins">Special instructions</label>
+                <textarea name="ins" id="ins" class="ins" maxlength="500" placeholder="Any preferences or instructions for your order?"></textarea>
+                <button type="submit" class="order-btn">Place Order <i class="fa-solid fa-arrow-right"></i></button>
+                <a href="/home" class="continue-link"><i class="fa-solid fa-arrow-left"></i> Continue shopping</a>
+            </aside>
+        </div>
+    </form>
+    <% } %>
+</main>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+
+    // Cart quantity controls
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const cartId = this.dataset.cartId;
+            const action = this.dataset.action;
+            const valueEl = document.querySelector('.qty-value[data-cart-id="' + cartId + '"]');
+            let qty = parseInt(valueEl.textContent, 10);
+            qty = action === 'inc' ? qty + 1 : qty - 1;
+            if (qty < 1) return;
+            updateQuantity(cartId, qty);
+        });
+    });
+
+    document.querySelectorAll('.remove-link').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (confirm('Remove this item from your cart?')) {
+                removeItem(this.dataset.cartId);
+            }
+        });
+    });
+
+    async function updateQuantity(cartId, quantity) {
+        try {
+            const res = await fetch('/cart/update/' + cartId, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ _csrf: APP_CONFIG.csrfToken, quantity })
+            });
+            if (res.ok) location.reload();
+        } catch (e) { console.error(e); }
+    }
+
+    async function removeItem(cartId) {
+        try {
+            const res = await fetch('/cart/remove/' + cartId, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ _csrf: APP_CONFIG.csrfToken })
+            });
+            if (res.ok) location.reload();
+        } catch (e) { console.error(e); }
+    }
+</script>
+<% }) -%>

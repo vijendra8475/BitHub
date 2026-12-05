@@ -1,0 +1,59 @@
+<!-- Announcement Bar -->
+<div class="announcement">
+    <span><i class="fa-solid fa-truck-fast"></i> Free delivery on orders above ₹299</span>
+    <span>Good Food, Delivered Fast <i class="fa-solid fa-heart" style="color: var(--color-primary);"></i></span>
+    <span><i class="fa-solid fa-headset"></i> 24/7 Support</span>
+</div>
+
+<!-- Header / Navbar -->
+<header class="navbar glass-nav">
+    <div class="navbar-inner">
+        <a href="/home" class="brand">
+            <i class="fa-solid fa-utensils brand-icon"></i>
+            <span class="brand-text">
+                <strong>BiteHub</strong>
+                <small>RESTAURANT</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+            <a href="/home" class="nav-link <%= currentPath === '/home' ? 'active' : '' %>">Home</a>
+            <a href="/menu/veg" class="nav-link <%= currentPath.startsWith('/menu/veg') ? 'active' : '' %>">Veg</a>
+            <a href="/menu/nonveg" class="nav-link <%= currentPath.startsWith('/menu/nonveg') ? 'active' : '' %>">Non-Veg</a>
+            <a href="/menu/icecream" class="nav-link <%= currentPath.startsWith('/menu/icecream') ? 'active' : '' %>">Ice Cream</a>
+            <a href="/menu/milkshake" class="nav-link <%= currentPath.startsWith('/menu/milkshake') ? 'active' : '' %>">Milkshakes</a>
+            <a href="/menu/juice" class="nav-link <%= currentPath.startsWith('/menu/juice') ? 'active' : '' %>">Juices</a>
+            <a href="/menu/cake" class="nav-link <%= currentPath.startsWith('/menu/cake') ? 'active' : '' %>">Cakes</a>
+        </nav>
+
+        <div class="nav-actions">
+            <form action="/search" method="GET" class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" name="q" placeholder="Search dishes..." aria-label="Search all dishes">
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="/cart" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart
+            </a>
+
+            <button class="mobile-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="auth-buttons">
+                <% if (currentUser && currentUser.role === 'user') { %>
+                    <a href="/orders" class="btn-login <%= currentPath.startsWith('/orders') ? 'active' : '' %>">My Orders</a>
+                    <a href="/logout" class="btn-logout">Logout</a>
+                <% } else if (currentUser && currentUser.role === 'admin') { %>
+                    <a href="/admin" class="btn-login">Admin</a>
+                    <a href="/logout" class="btn-logout">Logout</a>
+                <% } else { %>
+                    <a href="/user-login" class="<%= currentPath === '/user-login' ? 'active' : '' %>">Login</a>
+                    <a href="/user-register" class="btn-login">Register</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</header>

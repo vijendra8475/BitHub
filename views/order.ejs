@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veg Foods</title>
+    <Link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+        <section class="Veg">
+
+            <img class="bg-image" src="/image/final.avif" alt="">
+
+            <!--------------header section---------------->
+            <%- include('header') %>
+
+            <div class="cart-area">
+                <div class="cart-box">
+                    <% for (const items of order) { %>
+                        <div class="food-item">
+                            <div class="left">
+                                <h2><%= items.item %></h2>
+                            </div>
+                            <div class="left">
+                                <h2><%= items.category %></h2>
+                            </div>
+                            <div class="left">
+                                <h2>₹<%= items.price %></h2>
+                            </div>
+                            <a name="instructions" href="/removefromcart/<%= items.item %>" >remove</a>
+                        </div>
+                    <% } %>
+                    <div class="food-item">
+                        <%= ins %>
+                    </div>
+                </div>
+                <button class="oredr-btn">order</button>
+            </div>
+
+
+        </section>
+    
+        
+</body>
+</html>

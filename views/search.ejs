@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | BiteHub</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fbf8f3;
+            color: #222;
+        }
+
+        header {
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: #fff;
+            border-bottom: 1px solid #eeeae4;
+        }
+
+        .brand {
+            color: #e9632e;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back {
+            color: #e9632e;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin-bottom: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid #eeeae4;
+            border-radius: 14px;
+            background: #fff;
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #0000000c;
+        }
+
+        .card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            background: #f2eee7;
+        }
+
+        .info {
+            padding: 15px;
+        }
+
+        .category {
+            color: #e9632e;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 17px;
+        }
+
+        .description {
+            min-height: 32px;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .view {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #e9632e;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .empty {
+            padding: 45px 20px;
+            border: 1px dashed #ddd5ca;
+            border-radius: 14px;
+            background: white;
+            text-align: center;
+        }
+
+        .empty i {
+            color: #e9632e;
+            font-size: 35px;
+        }
+
+        .empty p {
+            color: #777;
+        }
+
+        @media (max-width: 900px) {
+            .results {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .results {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .card img {
+                height: 125px;
+            }
+
+            .info {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 14px;
+            }
+
+            .price {
+                font-size: 14px;
+            }
+
+            .view {
+                padding: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="/home/<%= id %>" class="brand">
+            <i class="fa fa-cutlery"></i> BiteHub
+        </a>
+
+        <a href="/home/<%= id %>" class="back">
+            <i class="fa fa-arrow-left"></i> Back to Home
+        </a>
+    </header>
+
+    <main>
+        <h1>Search Results</h1>
+
+        <p class="subtitle">
+            Results for "<%= query %>" — <%= food.length %> item(s) found
+        </p>
+
+        <% if (food.length > 0) { %>
+            <div class="results">
+                <% for (const f of food) { %>
+                    <article class="card">
+                        <img
+                            src="/image/<%= f.category === 'non-veg' ? 'nonveg' : f.category === 'milkshake' ? 'milkshakes' : f.category === 'juice' ? 'juices' : f.category === 'cake' ? 'cakes' : 'veg/image' %>/<%= f.img %>"
+                            alt="<%= f.name %>"
+                            loading="lazy"
+                        >
+
+                        <div class="info">
+                            <span class="category"><%= f.category %></span>
+
+                            <h2><%= f.name %></h2>
+
+                            <p class="description">
+                                <%= f.des || 'A delicious BiteHub favorite.' %>
+                            </p>
+
+                            <div class="bottom">
+                                <span class="price">₹<%= f.price %></span>
+
+                                <a class="view"
+                                   href="/<%= f.category === 'non-veg' ? 'nonveg' : f.category === 'milkshake' ? 'milkshakes' : f.category === 'juice' ? 'juices' : f.category === 'cake' ? 'cakes' : 'veg' %>/<%= encodeURIComponent(id) %>">
+                                    View Menu
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                <% } %>
+            </div>
+        <% } else { %>
+            <div class="empty">
+                <i class="fa fa-search"></i>
+                <h2>No dishes found</h2>
+                <p>Try another dish name, such as Biryani, Cake, or Juice.</p>
+
+                <a href="/home/<%= id %>" class="view">
+                    Browse Menu
+                </a>
+            </div>
+        <% } %>
+    </main>
+</body>
+</html>

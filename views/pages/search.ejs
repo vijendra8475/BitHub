@@ -1,0 +1,54 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<div class="breadcrumb container" data-aos="fade-up">
+    <a href="/home">Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span class="current">Search: "<%= query %>"</span>
+</div>
+
+<section class="page-header container" data-aos="fade-up">
+    <h1>Search Results</h1>
+    <p><%= items.length %> dish<%= items.length !== 1 ? 'es' : '' %> found for "<%= query %>"</p>
+</section>
+
+<main class="container">
+    <% if (items.length === 0) { %>
+    <div class="empty-state" data-aos="fade-up">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>No results found</h3>
+        <p>Try a different search term or <a href="/menu/veg">browse our menu</a>.</p>
+    </div>
+    <% } else { %>
+    <div class="container" id="searchGrid">
+        <% items.forEach(function(item, index) { %>
+        <article class="food-card-glass" data-name="<%= item.name %>" data-price="<%= item.price %>" data-category="<%= item.category %>" data-aos="fade-up" data-aos-delay="<%= (index % 8) * 50 %>">
+            <div class="image-wrap">
+                <img src="/image/<%= item.category === 'veg' ? 'veg/image/' : (item.category === 'nonveg' ? 'nonveg/' : (item.category === 'milkshake' ? 'milkshakes/' : (item.category === 'juice' ? 'juices/' : 'cakes/'))) %><%= item.img %>" alt="<%= item.name %>" class="food-img" loading="lazy">
+                <span class="food-tag"><span class="dot" style="background: <%= item.category === 'veg' ? '#62814d' : '#e9632e' %>"></span> <%= item.category.toUpperCase() %></span>
+            </div>
+            <div class="food-info">
+                <h3 class="food-title"><%= item.name %></h3>
+                <p class="food-description"><%= item.des || 'A delicious favorite prepared with flavorful ingredients.' %></p>
+                <div class="food-bottom">
+                    <span class="food-price">₹<%= item.price %></span>
+                    <form action="/cart/add" method="POST" style="display:inline">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="foodId" value="<%= item.id %>">
+                        <button class="add-btn" type="submit"><i class="fa-solid fa-plus"></i> Add</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        <% }) %>
+    </div>
+    <% } %>
+</main>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+</script>
+<% }) -%>

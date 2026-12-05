@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title><%= title || 'BiteHub' %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <%- typeof styles === 'function' ? styles() : '' %>
+</head>
+<body class="page-enter">
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <%- include('../partials/header', { currentPath, currentUser, csrfToken }) %>
+
+    <main id="main" class="main-content flex-1">
+        <%- body %>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script>
+        window.APP_CONFIG = {
+            csrfToken: "<%= csrfToken %>",
+            isLoggedIn: <%= !!currentUser %>,
+            userRole: "<%= currentUser?.role || '' %>",
+            userId: "<%= currentUser?.id || '' %>"
+        };
+    </script>
+    <script src="/js/main.js" defer></script>
+    <%- typeof scripts === 'function' ? scripts() : '' %>
+</body>
+</html>

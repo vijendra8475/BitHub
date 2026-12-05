@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed | BiteHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fffaf5;
+            color: #292522;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .brand {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #e9632e;
+            margin-bottom: 35px;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .success-card {
+            background: #fff;
+            border: 1px solid #f0e8e0;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(60, 40, 20, 0.06);
+        }
+
+        .success-header {
+            text-align: center;
+            padding: 40px 25px 32px;
+            background: #fff8f2;
+            border-bottom: 1px solid #f3e9df;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #e6f6eb;
+            color: #278348;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .success-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .success-header p {
+            color: #888078;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .order-body {
+            padding: 30px;
+        }
+
+        .order-id-box {
+            background: #fff8f2;
+            border: 1px dashed #e9632e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-id-box span {
+            color: #8d8177;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .order-id-box strong {
+            color: #e9632e;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            text-align: right;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f1ece7;
+            font-size: 14px;
+        }
+
+        .detail-row .label {
+            color: #8d857d;
+        }
+
+        .detail-row .value {
+            font-weight: 700;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .items-box {
+            background: #faf8f5;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #514940;
+            overflow-wrap: anywhere;
+        }
+
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff5ee;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 22px;
+        }
+
+        .total-box span {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .total-box strong {
+            color: #e9632e;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .instruction-box {
+            margin-top: 22px;
+            background: #faf8f5;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .instruction-box h3 {
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .instruction-box p {
+            font-size: 13px;
+            color: #817970;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff8e8;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #d99a20;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .status-box strong {
+            display: block;
+            font-size: 13px;
+            color: #946714;
+        }
+
+        .status-box p {
+            color: #a18b65;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 14px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .primary-btn {
+            background: #e9632e;
+            color: #fff;
+        }
+
+        .primary-btn:hover {
+            background: #ce4e20;
+        }
+
+        .secondary-btn {
+            background: #fff;
+            color: #e9632e;
+            border: 1px solid #f0c8b8;
+        }
+
+        .secondary-btn:hover {
+            background: #fff5ee;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #a49b92;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .success-header h1 {
+                font-size: 25px;
+            }
+
+            .order-body {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="brand">BiteHub.</div>
+
+    <main class="container">
+
+        <section class="success-card">
+
+            <div class="success-header">
+                <div class="success-icon">✓</div>
+
+                <h1>Order Placed!</h1>
+
+                <p>
+                    Your order has been successfully placed.
+                    We're excited to prepare something delicious for you!
+                </p>
+            </div>
+
+            <div class="order-body">
+
+                <div class="order-id-box">
+                    <span>Order ID</span>
+                    <strong><%= order.id %></strong>
+                </div>
+
+                <h2 class="section-title">Order Summary</h2>
+
+                <div class="items-box">
+                    <%= order.items %>
+                </div>
+
+                <div class="detail-row">
+                    <span class="label">Payment / Order Amount</span>
+                    <span class="value">₹<%= order.price %></span>
+                </div>
+
+                <div class="total-box">
+                    <span>Total Amount</span>
+                    <strong>₹<%= order.price %></strong>
+                </div>
+
+                <% if (order.instruction) { %>
+                    <div class="instruction-box">
+                        <h3>Special Instructions</h3>
+                        <p><%= order.instruction %></p>
+                    </div>
+                <% } %>
+
+                <div class="status-box">
+                    <div class="status-dot"></div>
+
+                    <div>
+                        <strong>Order Pending</strong>
+                        <p>Your order is waiting for restaurant confirmation.</p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a href="/home/<%= id %>" class="btn primary-btn">
+                        Continue Shopping
+                    </a>
+
+                    <a href="/orders/<%= id %>" class="btn secondary-btn">
+                        Track My Order
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <p class="footer-note">
+            Thank you for choosing BiteHub. Enjoy every bite!
+        </p>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf4">
+    <title>Sign In | BiteHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #e9632e;
+            --primary-hover: #cf4f20;
+            --cream: #fffaf4;
+            --surface: #ffffff;
+            --text: #29251f;
+            --muted: #898176;
+            --border: #eee5da;
+            --soft-orange: #fff0e7;
+            --green: #478765;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(ellipse at 8% 8%, #f9e6d7 0, transparent 32%),
+                radial-gradient(ellipse at 95% 95%, #f6e8d8 0, transparent 30%),
+                var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .topbar {
+            width: 100%;
+            max-width: 1080px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--primary);
+        }
+
+        .brand span {
+            color: var(--text);
+        }
+
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            transition: color .2s;
+        }
+
+        .top-link:hover {
+            color: var(--primary);
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 1080px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1.03fr .97fr;
+            background: var(--surface);
+            border: 1px solid rgba(238, 229, 218, .9);
+            border-radius: 26px;
+            padding: 10px;
+            box-shadow:
+                0 28px 80px rgba(67, 45, 25, .09),
+                0 3px 10px rgba(67, 45, 25, .03);
+        }
+
+        /* Visual panel */
+
+        .visual-panel {
+            position: relative;
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            padding: 30px;
+            border-radius: 19px;
+            isolation: isolate;
+            color: white;
+            background: #63422c;
+        }
+
+        .visual-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=90");
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.01);
+        }
+
+        .visual-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                180deg,
+                rgba(30, 22, 16, .16) 0%,
+                rgba(30, 22, 16, .04) 30%,
+                rgba(30, 22, 16, .32) 54%,
+                rgba(30, 22, 16, .88) 100%
+            );
+        }
+
+        .visual-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .visual-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 13px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(12px);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .visual-badge i {
+            color: #ffd3b7;
+        }
+
+        .visual-bottom {
+            max-width: 400px;
+        }
+
+        .visual-kicker {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffd3b7;
+        }
+
+        .visual-kicker::before {
+            content: "";
+            width: 25px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .visual-bottom h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(37px, 4vw, 54px);
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin-bottom: 17px;
+        }
+
+        .visual-bottom h1 span {
+            color: #ffb18d;
+        }
+
+        .visual-bottom p {
+            max-width: 340px;
+            color: rgba(255, 255, 255, .82);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .visual-footer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .25);
+            color: rgba(255, 255, 255, .9);
+            font-size: 11px;
+        }
+
+        .visual-footer i {
+            color: #ffb18d;
+        }
+
+        /* Form panel */
+
+        .form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 52px clamp(28px, 5vw, 65px);
+        }
+
+        .form-logo {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 29px;
+            border-radius: 14px;
+            color: var(--primary);
+            background: var(--soft-orange);
+            font-size: 19px;
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        .form-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(31px, 3vw, 39px);
+            line-height: 1.2;
+            letter-spacing: -.7px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            margin-bottom: 31px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #a79b8d;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 51px;
+            padding: 0 44px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+            color: var(--text);
+            background: #fffdfa;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+
+        .form-control::placeholder {
+            color: #b4aaa0;
+        }
+
+        .form-control:hover {
+            border-color: #e0d2c2;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(233, 99, 46, .09);
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 13px;
+            transform: translateY(-50%);
+            border: 0;
+            padding: 5px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 3px 0 25px;
+            font-size: 11px;
+        }
+
+        .remember {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: var(--primary);
+        }
+
+        .text-link {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .text-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 51px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            border-radius: 11px;
+            background: var(--primary);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 16px rgba(233, 99, 46, .17);
+            transition: background .2s, transform .2s, box-shadow .2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 10px 20px rgba(233, 99, 46, .22);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .register-note {
+            margin-top: 25px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .register-note a {
+            margin-left: 4px;
+        }
+
+        .form-divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 22px 0 18px;
+            color: #b5aaa0;
+            font-size: 10px;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .owner-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 45px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: #5d554d;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color .2s, color .2s, background .2s;
+        }
+
+        .owner-link:hover {
+            border-color: #edc5b1;
+            background: #fffaf6;
+            color: var(--primary);
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 25px;
+            color: #9b9288;
+            font-size: 10px;
+        }
+
+        .secure-note i {
+            color: var(--green);
+        }
+
+        .copyright {
+            padding-top: 22px;
+            color: #968a7d;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 18px;
+                justify-content: flex-start;
+            }
+
+            .topbar {
+                margin-bottom: 18px;
+            }
+
+            .login-shell {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+                padding: 8px;
+                border-radius: 21px;
+            }
+
+            .visual-panel {
+                min-height: 275px;
+                padding: 23px;
+                border-radius: 15px;
+            }
+
+            .visual-bottom h1 {
+                font-size: 36px;
+                max-width: 340px;
+            }
+
+            .visual-bottom p {
+                max-width: 310px;
+            }
+
+            .visual-footer {
+                margin-top: 20px;
+                padding-top: 13px;
+            }
+
+            .form-panel {
+                padding: 34px 24px 30px;
+            }
+
+            .form-logo {
+                margin-bottom: 21px;
+            }
+
+            .copyright {
+                padding-bottom: 3px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding: 12px;
+            }
+
+            .brand {
+                font-size: 25px;
+            }
+
+            .top-link {
+                font-size: 11px;
+            }
+
+            .visual-panel {
+                min-height: 245px;
+            }
+
+            .visual-bottom h1 {
+                font-size: 31px;
+            }
+
+            .form-panel {
+                padding: 28px 17px;
+            }
+
+            .form-options {
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="/" class="brand">Bite<span>Hub.</span></a>
+
+        <a href="/login" class="top-link">
+            <i class="fa-solid fa-store"></i>
+            Owner portal
+        </a>
+    </header>
+
+    <main class="login-shell">
+        <section class="visual-panel">
+            <div class="visual-top">
+                <div class="visual-badge">
+                    <i class="fa-solid fa-utensils"></i>
+                    Good food. Good mood.
+                </div>
+            </div>
+
+            <div class="visual-bottom">
+                <div class="visual-kicker">Made for food lovers</div>
+
+                <h1>Discover.<br>Order.<br><span>Enjoy more.</span></h1>
+
+                <p>
+                    Your favourite flavours, delicious discoveries,
+                    and satisfying meals are waiting for you.
+                </p>
+
+                <div class="visual-footer">
+                    <i class="fa-solid fa-heart"></i>
+                    Find something delicious today.
+                </div>
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-logo">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="eyebrow">Welcome back</div>
+            <h2>Sign in to BiteHub</h2>
+
+            <p class="intro">
+                Enter your email and password to continue to your
+                account and explore the menu.
+            </p>
+
+            <form action="/user-login" method="POST">
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <div class="input-wrap">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <!-- Add a real password-reset route before enabling this link. -->
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign In
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <p class="register-note">
+                New to BiteHub?
+                <a href="/user-register" class="text-link">Create an account</a>
+            </p>
+
+            <div class="form-divider">OR</div>
+
+            <a href="/login" class="owner-link">
+                <i class="fa-solid fa-store"></i>
+                Sign in as restaurant owner
+            </a>
+
+            <div class="secure-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure access to your BiteHub account
+            </div>
+        </section>
+    </main>
+
+    <footer class="copyright">
+        © <%= new Date().getFullYear() %> BiteHub. All rights reserved.
+    </footer>
+
+    <script>
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", () => {
+            const showPassword = passwordInput.type === "password";
+
+            passwordInput.type = showPassword ? "text" : "password";
+
+            togglePassword.innerHTML = showPassword
+                ? '<i class="fa-regular fa-eye-slash"></i>'
+                : '<i class="fa-regular fa-eye"></i>';
+
+            togglePassword.setAttribute(
+                "aria-label",
+                showPassword ? "Hide password" : "Show password"
+            );
+        });
+    </script>
+</body>
+</html>

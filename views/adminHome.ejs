@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | BiteHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fffaf5;
+            color: #292522;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid #f0e8e0;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #e9632e;
+        }
+
+        .admin-label {
+            font-size: 12px;
+            color: #8c8178;
+            background: #fff3eb;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .logout-btn {
+            color: #d94e3d;
+            border: 1px solid #f2d0ca;
+            padding: 10px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .logout-btn:hover {
+            background: #fff0ee;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 45px auto;
+        }
+
+        .dashboard-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #e9632e;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 7px;
+        }
+
+        .dashboard-heading p {
+            color: #8c8178;
+            font-size: 14px;
+        }
+
+        .date-label {
+            color: #8c8178;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 38px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #f0e8e0;
+            padding: 23px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            box-shadow: 0 5px 20px rgba(60, 40, 20, .035);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .orange-icon {
+            background: #fff0e7;
+            color: #e9632e;
+        }
+
+        .green-icon {
+            background: #e7f6eb;
+            color: #278348;
+        }
+
+        .red-icon {
+            background: #ffeded;
+            color: #d94e3d;
+        }
+
+        .stat-info span {
+            display: block;
+            font-size: 12px;
+            color: #91877e;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-info strong {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        /* Orders */
+
+        .orders-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .orders-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .orders-heading span {
+            font-size: 13px;
+            color: #8c8178;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .order-card {
+            background: #fff;
+            border: 1px solid #f0e8e0;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(60, 40, 20, .04);
+        }
+
+        .order-top {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f1ece7;
+            background: #fffdfb;
+        }
+
+        .order-id-label {
+            font-size: 11px;
+            color: #9b9188;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .order-id {
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 5px;
+            color: #423a34;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: capitalize;
+        }
+
+        .status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+
+        .pending {
+            color: #b77912;
+            background: #fff3d9;
+        }
+
+        .accepted {
+            color: #278348;
+            background: #e6f6eb;
+        }
+
+        .rejected {
+            color: #d33b3b;
+            background: #ffebeb;
+        }
+
+        .cancel {
+            color: #77716b;
+            background: #f0efed;
+        }
+
+        .order-content {
+            padding: 24px 25px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            color: #a0978e;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .items {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.8;
+            color: #49423c;
+            overflow-wrap: anywhere;
+            margin-bottom: 23px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+
+        .detail i {
+            color: #e9632e;
+            font-size: 15px;
+            margin-top: 3px;
+            width: 17px;
+        }
+
+        .detail span {
+            display: block;
+            font-size: 11px;
+            color: #a0978e;
+            margin-bottom: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .detail strong {
+            display: block;
+            font-size: 13px;
+            color: #49423c;
+            font-weight: 600;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .price-box {
+            background: #fff6ef;
+            border-radius: 11px;
+            padding: 15px 18px;
+            margin-top: 23px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-box span {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .price-box strong {
+            font-size: 22px;
+            color: #e9632e;
+            font-weight: 800;
+        }
+
+        .instruction {
+            margin-top: 18px;
+            background: #faf8f5;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .instruction strong {
+            font-size: 12px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .instruction p {
+            color: #817970;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .order-footer {
+            padding: 17px 25px;
+            border-top: 1px solid #f1ece7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .order-footer p {
+            font-size: 12px;
+            color: #8c8178;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .accept-btn {
+            background: #278348;
+            color: white;
+        }
+
+        .accept-btn:hover {
+            background: #1c6838;
+        }
+
+        .reject-btn {
+            background: #fff;
+            color: #d7473d;
+            border: 1px solid #f0c9c5;
+        }
+
+        .reject-btn:hover {
+            background: #fff0ee;
+        }
+
+        .empty-state {
+            background: #fff;
+            border: 1px solid #f0e8e0;
+            border-radius: 17px;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-state i {
+            color: #e8b69d;
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: #91877e;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-heading h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                width: 93%;
+                margin: 30px auto;
+            }
+
+            .order-content {
+                padding: 20px 17px;
+            }
+
+            .order-top,
+            .order-footer {
+                padding-left: 17px;
+                padding-right: 17px;
+            }
+
+            .order-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .actions {
+                width: 100%;
+            }
+
+            .action-btn {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <span class="brand">BiteHub.</span>
+            <span class="admin-label">ADMIN PANEL</span>
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard-heading">
+            <div>
+                <div class="eyebrow">Management Dashboard</div>
+                <h1>Order Management</h1>
+                <p>Manage customer orders and keep your kitchen running smoothly.</p>
+            </div>
+
+            <div class="date-label">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate"></span>
+            </div>
+        </section>
+
+        <% 
+            const totalOrders = orders.length;
+            const pendingOrders = orders.filter(o => String(o.response || 'pending').toLowerCase() === 'pending').length;
+            const acceptedOrders = orders.filter(o => String(o.response || '').toLowerCase() === 'accepted').length;
+        %>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon orange-icon">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Total Orders</span>
+                    <strong><%= totalOrders %></strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Pending Orders</span>
+                    <strong><%= pendingOrders %></strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Accepted Orders</span>
+                    <strong><%= acceptedOrders %></strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="orders-section">
+
+            <div class="orders-heading">
+                <h2>Recent Orders</h2>
+                <span><%= totalOrders %> order(s)</span>
+            </div>
+
+            <% if (orders && orders.length > 0) { %>
+
+                <div class="orders-list">
+
+                    <% for (const order of orders) {
+                        const orderStatus = String(order.response || 'pending').toLowerCase();
+                        const statusClass = ['pending', 'accepted', 'rejected', 'cancel'].includes(orderStatus)
+                            ? orderStatus : 'pending';
+                    %>
+
+                        <article class="order-card">
+
+                            <div class="order-top">
+                                <div>
+                                    <div class="order-id-label">Order ID</div>
+                                    <div class="order-id"><%= order.id %></div>
+                                </div>
+
+                                <span class="status <%= statusClass %>">
+                                    <%= order.response || 'Pending' %>
+                                </span>
+                            </div>
+
+                            <div class="order-content">
+
+                                <div class="section-label">Ordered Items</div>
+                                <div class="items"><%= order.items %></div>
+
+                                <div class="details-grid">
+
+                                    <div class="detail">
+                                        <i class="fa-solid fa-user"></i>
+                                        <div>
+                                            <span>Customer</span>
+                                            <strong><%= order.customer %></strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail">
+                                        <i class="fa-solid fa-envelope"></i>
+                                        <div>
+                                            <span>Email</span>
+                                            <strong><%= order.email %></strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <div>
+                                            <span>Mobile</span>
+                                            <strong><%= order.mobile %></strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <div>
+                                            <span>Delivery Address</span>
+                                            <strong><%= order.address %></strong>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="price-box">
+                                    <span>Order Total</span>
+                                    <strong>₹<%= order.price %></strong>
+                                </div>
+
+                                <% if (order.instruction) { %>
+                                    <div class="instruction">
+                                        <strong>
+                                            <i class="fa-regular fa-note-sticky"></i>
+                                            Special Instructions
+                                        </strong>
+                                        <p><%= order.instruction %></p>
+                                    </div>
+                                <% } %>
+
+                            </div>
+
+                            <div class="order-footer">
+
+                                <% if (statusClass === 'pending') { %>
+                                    <p>Waiting for your confirmation.</p>
+
+                                    <div class="actions">
+                                        <a href="/order/<%= order.id %>/accept"
+                                           class="action-btn accept-btn"
+                                           onclick="return confirm('Accept this order?')">
+                                            <i class="fa-solid fa-check"></i>
+                                            Accept Order
+                                        </a>
+
+                                        <a href="/order/<%= order.id %>/reject"
+                                           class="action-btn reject-btn"
+                                           onclick="return confirm('Reject this order?')">
+                                            <i class="fa-solid fa-xmark"></i>
+                                            Reject Order
+                                        </a>
+                                    </div>
+
+                                <% } else if (statusClass === 'accepted') { %>
+                                    <p> <i class="fa-solid fa-check-circle" style="color:#278348"></i> This order has been accepted.</p>
+
+                                <% } else if (statusClass === 'rejected') { %>
+                                    <p> <i class="fa-solid fa-circle-xmark" style="color:#d33b3b"></i> This order has been rejected.</p>
+
+                                <% } else if (statusClass === 'cancel') { %>
+                                    <p>This order has been cancelled by the customer.</p>
+
+                                <% } %>
+
+                            </div>
+
+                        </article>
+
+                    <% } %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <h2>No Orders Yet</h2>
+                    <p>New customer orders will appear here.</p>
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <script>
+        const dateElement = document.getElementById('currentDate');
+
+        dateElement.textContent = new Date().toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<style>
+    .hero-main-img { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotateX(0deg); } 50% { transform: translateY(-20px) rotateX(2deg); } }
+</style>
+
+<!-- Hero Section -->
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+        <div class="hero-copy" data-aos="fade-up">
+            <p class="script">Delicious Food,</p>
+            <h1 id="hero-title">Delivered <span>To You ♡</span></h1>
+            <p>Discover your favorite meals, refreshing drinks, and delicious desserts. Great food and delightful flavors, all in one place.</p>
+            <div class="hero-buttons">
+                <a href="#categories" class="btn btn-primary">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#popular" class="btn btn-secondary">Popular Dishes</a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div class="trust-text">
+                    <strong>Your next favorite meal awaits</strong>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual" data-aos="zoom-in" data-aos-delay="200">
+            <img class="hero-main-img" src="/image/veg/image/veg_biryani.jpg" alt="Delicious vegetable biryani">
+            <img class="hero-side-img" src="/image/nonveg/chicken_biryani.jpg" alt="Freshly prepared chicken biryani">
+            <div class="delivery-pill">
+                <i class="fa-solid fa-motorcycle"></i>
+                <div>
+                    <strong>Food Delivery</strong>
+                    <small>Order your favorites</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="services container">
+    <div class="service-grid">
+        <div class="service-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div><strong>Fast Delivery</strong><p>Right to your door</p></div>
+        </div>
+        <div class="service-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
+            <div><strong>Fresh Ingredients</strong><p>Quality you can taste</p></div>
+        </div>
+        <div class="service-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-icon"><i class="fa-solid fa-tags"></i></div>
+            <div><strong>Great Prices</strong><p>Value every day</p></div>
+        </div>
+        <div class="service-item" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
+            <div><strong>24/7 Support</strong><p>We're here to help</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<main class="container">
+    <section class="section" id="categories">
+        <div class="section-heading">
+            <div>
+                <h2>Explore Categories</h2>
+                <p>Find exactly what you're craving today.</p>
+            </div>
+            <a href="/menu/veg" class="view-all">Explore menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="category-grid">
+            <a href="/menu/veg" class="category-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="category-image"><img src="/image/veg/image/veg_biryani.jpg" alt="Vegetarian food" loading="lazy"></div>
+                <div class="category-info"><h3>Vegetarian</h3><p>Curries, rice & more</p></div>
+            </a>
+            <a href="/menu/nonveg" class="category-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="category-image"><img src="/image/nonveg/chicken_biryani.jpg" alt="Non-vegetarian food" loading="lazy"></div>
+                <div class="category-info"><h3>Non-Veg</h3><p>Hearty favorites</p></div>
+            </a>
+            <a href="/menu/milkshake" class="category-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="category-image"><img src="/image/milkshakes/chocolate_milkshake.jpg" alt="Chocolate milkshake" loading="lazy"></div>
+                <div class="category-info"><h3>Milkshakes</h3><p>Cool & creamy</p></div>
+            </a>
+            <a href="/menu/juice" class="category-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="category-image"><img src="/image/juices/orange juice.jpg" alt="Fresh orange juice" loading="lazy"></div>
+                <div class="category-info"><h3>Fresh Juices</h3><p>Fruity refreshments</p></div>
+            </a>
+            <a href="/menu/cake" class="category-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="category-image"><img src="/image/cakes/chocolate_cake.jpeg" alt="Chocolate cake" loading="lazy"></div>
+                <div class="category-info"><h3>Cakes & Desserts</h3><p>Sweeten your day</p></div>
+            </a>
+            <a href="/menu/icecream" class="category-card" data-aos="zoom-in" data-aos-delay="600">
+                <div class="category-image"><img src="/image/veg/image/veg_biryani.jpg" alt="Ice cream" loading="lazy"></div>
+                <div class="category-info"><h3>Ice Cream</h3><p>Frozen delights</p></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section class="section popular" id="popular">
+        <div class="section-heading">
+            <div>
+                <h2>Popular Dishes</h2>
+                <p>Explore some favorites from our menu.</p>
+            </div>
+            <a href="/menu/veg" class="view-all">View menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="dish-grid">
+            <% if (featured && featured.veg) { %>
+                <% featured.veg.slice(0, 2).forEach((item, i) => { %>
+                <article class="dish-card" data-aos="fade-up" data-aos-delay="<%= (i * 100) + 100 %>">
+                    <div class="dish-image"><img src="/image/veg/image/<%= item.img %>" alt="<%= item.name %>" loading="lazy"></div>
+                    <div class="dish-info">
+                        <h3><%= item.name %></h3>
+                        <p><%= item.des || 'A delicious favorite prepared with flavorful ingredients.' %></p>
+                        <div class="dish-bottom">
+                            <span class="dish-price">₹<%= item.price %></span>
+                            <a class="add-btn" href="/cart/add?foodId=<%= item.id %>&category=veg" aria-label="Add <%= item.name %> to cart"><i class="fa-solid fa-plus"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <% }) %>
+            <% } %>
+            <% if (featured && featured.nonveg) { %>
+                <% featured.nonveg.slice(0, 2).forEach((item, i) => { %>
+                <article class="dish-card" data-aos="fade-up" data-aos-delay="<%= (i * 100) + 300 %>">
+                    <div class="dish-image"><img src="/image/nonveg/<%= item.img %>" alt="<%= item.name %>" loading="lazy"></div>
+                    <div class="dish-info">
+                        <h3><%= item.name %></h3>
+                        <p><%= item.des || 'A delicious favorite prepared with flavorful ingredients.' %></p>
+                        <div class="dish-bottom">
+                            <span class="dish-price">₹<%= item.price %></span>
+                            <a class="add-btn" href="/cart/add?foodId=<%= item.id %>&category=nonveg" aria-label="Add <%= item.name %> to cart"><i class="fa-solid fa-plus"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <% }) %>
+            <% } %>
+            <% if (featured && featured.milkshake) { %>
+                <% featured.milkshake.slice(0, 1).forEach((item, i) => { %>
+                <article class="dish-card" data-aos="fade-up" data-aos-delay="<%= (i * 100) + 500 %>">
+                    <div class="dish-image"><img src="/image/milkshakes/<%= item.img %>" alt="<%= item.name %>" loading="lazy"></div>
+                    <div class="dish-info">
+                        <h3><%= item.name %></h3>
+                        <p><%= item.des || 'A delicious favorite prepared with flavorful ingredients.' %></p>
+                        <div class="dish-bottom">
+                            <span class="dish-price">₹<%= item.price %></span>
+                            <a class="add-btn" href="/cart/add?foodId=<%= item.id %>&category=milkshake" aria-label="Add <%= item.name %> to cart"><i class="fa-solid fa-plus"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <% }) %>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- Offer Banner -->
+    <section class="offer-banner" id="offers">
+        <div class="offer-copy">
+            <div class="offer-tag">A little something delicious</div>
+            <h2>Good Food.<br>Great Moments.</h2>
+            <p>Explore the menu, discover new favorites, and find something delicious for today.</p>
+        </div>
+        <div class="offer-code">
+            <small>YOUR NEXT FAVORITE MEAL</small>
+            <strong>ORDER NOW</strong>
+        </div>
+        <img class="offer-image" src="/image/veg/image/veg_biryani.jpg" alt="A delicious meal" loading="lazy">
+    </section>
+
+    <!-- How it works -->
+    <section class="how-section" id="how-it-works">
+        <div class="center-heading">
+            <h2>How It Works</h2>
+            <p>Your next delicious meal is just a few steps away.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <div><h3>Explore</h3><p>Discover dishes you love.</p></div>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-icon"><i class="fa-solid fa-cart-plus"></i></div>
+                <div><h3>Add to Cart</h3><p>Choose your favorites.</p></div>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-icon"><i class="fa-solid fa-credit-card"></i></div>
+                <div><h3>Checkout</h3><p>Secure payment & confirm.</p></div>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="400">
+                <div class="step-icon"><i class="fa-solid fa-face-smile"></i></div>
+                <div><h3>Enjoy</h3><p>Delivered to your door.</p></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('../partials/footer') %>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+</script>

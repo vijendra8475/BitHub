@@ -1,0 +1,171 @@
+<% layout('../layouts/base') -%>
+
+<% block('styles', () => { %>
+<style>
+    .menu-hero { background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-white) 100%); }
+    .menu-hero .hero-main-img { animation: float 6s ease-in-out infinite; }
+    .filter-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
+    .food-card-glass:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow-strong); border-color: var(--glass-border-strong); }
+    .food-card-glass.hidden { display: none !important; }
+</style>
+<% }) -%>
+
+<%- block('body', () => { %>
+<!-- Breadcrumb -->
+<div class="breadcrumb container" data-aos="fade-up">
+    <a href="/home">Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span class="current"><%= category.charAt(0).toUpperCase() + category.slice(1) %> Menu</span>
+</div>
+
+<header class="menu-hero">
+    <div class="hero-inner">
+        <div class="hero-copy" data-aos="fade-up">
+            <span class="eyebrow">
+                <i class="fa-solid fa-<%= category === 'veg' ? 'leaf' : (category === 'nonveg' ? 'drumstick-bite' : (category === 'icecream' ? 'ice-cream' : (category === 'milkshake' ? 'glass-water-droplet' : (category === 'juice' ? 'apple-whole' : 'birthday-cake')))) %>"></i>
+                <%= category.charAt(0).toUpperCase() + category.slice(1) %> Specials
+            </span>
+            <h1>Good food.<br><span>Great flavors.</span></h1>
+            <p>From comforting classics to exciting new flavors, discover meals that make every bite satisfying.</p>
+            <a href="#menu-grid" class="btn btn-primary">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-visual" data-aos="zoom-in" data-aos-delay="200">
+            <img class="hero-main-img" src="/image/<%= category === 'veg' ? 'veg/image/veg_biryani.jpg' : (category === 'nonveg' ? 'nonveg/chicken_biryani.jpg' : (category === 'icecream' ? 'veg/image/veg_biryani.jpg' : (category === 'milkshake' ? 'milkshakes/chocolate_milkshake.jpg' : (category === 'juice' ? 'juices/orange juice.jpg' : 'cakes/chocolate_cake.jpeg')))) %>" alt="<%= category %> hero">
+            <div class="hero-badge">
+                <i class="fa-solid fa-<%= category === 'veg' ? 'leaf' : (category === 'nonveg' ? 'fire' : 'snowflake') %>"></i>
+                <div>
+                    <strong><%= category.charAt(0).toUpperCase() + category.slice(1) %> Favorites</strong>
+                    <small>Find your next favorite</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container" id="menu-grid">
+    <section class="menu-section">
+        <div class="section-heading">
+            <div>
+                <h2>Explore <%= category.charAt(0).toUpperCase() + category.slice(1) %></h2>
+                <p>Find a favorite, discover something new, and enjoy every bite.</p>
+            </div>
+            <span class="veg-label">
+                <span class="veg-dot" style="background: <%= category === 'veg' ? '#62814d' : '#e9632e' %>"></span>
+                <%= category.charAt(0).toUpperCase() + category.slice(1) %> Menu
+            </span>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="foodSearch" placeholder="Search dishes..." aria-label="Search dishes">
+            </label>
+            <select class="sort-select form-control" id="sortFoods" aria-label="Sort dishes" style="width: auto; min-width: 200px;">
+                <option value="default">Sort: Recommended</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+            </select>
+            <div class="result-count" aria-live="polite">
+                <strong id="visibleCount"><%= items.length %></strong>
+                of <strong><%= items.length %></strong> dishes
+            </div>
+        </div>
+
+        <!-- Food Cards -->
+        <div class="container" id="foodGrid">
+            <% items.forEach(function(item, index) { %>
+            <article class="food-card-glass" data-name="<%= item.name %>" data-price="<%= item.price %>" data-category="<%= item.category %>" data-aos="fade-up" data-aos-delay="<%= (index % 8) * 50 %>">
+                <div class="image-wrap">
+                    <img src="/image/<%= item.category === 'veg' ? 'veg/image/' : (item.category === 'nonveg' ? 'nonveg/' : (item.category === 'milkshake' ? 'milkshakes/' : (item.category === 'juice' ? 'juices/' : (item.category === 'cake' ? 'cakes/' : 'veg/image/')))) %><%= item.img %>" alt="<%= item.name %>" class="food-img" loading="lazy">
+                    <span class="food-tag"><span class="dot" style="background: <%= item.category === 'veg' ? '#62814d' : '#e9632e' %>"></span> <%= item.category.toUpperCase() %></span>
+                </div>
+                <div class="food-info">
+                    <h3 class="food-title"><%= item.name %></h3>
+                    <p class="food-description"><%= item.des || 'A delicious favorite prepared with flavorful ingredients.' %></p>
+                    <div class="food-bottom">
+                        <span class="food-price">₹<%= item.price %></span>
+                        <form action="/cart/add" method="POST" style="display:inline">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <input type="hidden" name="foodId" value="<%= item.id %>">
+                            <button class="add-btn" type="submit"><i class="fa-solid fa-plus"></i> Add</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            <% }) %>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <i class="fa-solid fa-search"></i>
+            <h3>No dishes found</h3>
+            <p>Try another search term or reset your filters.</p>
+            <button type="button" class="reset-btn" id="resetFilters">Show all dishes</button>
+        </div>
+    </section>
+</main>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+
+    // Client-side filtering & sorting
+    const searchInput = document.getElementById('foodSearch');
+    const sortSelect = document.getElementById('sortFoods');
+    const foodGrid = document.getElementById('foodGrid');
+    const visibleCount = document.getElementById('visibleCount');
+    const emptyState = document.getElementById('emptyState');
+    const resetFilters = document.getElementById('resetFilters');
+    const foodCards = Array.from(foodGrid.querySelectorAll('.food-card-glass'));
+
+    function updateFoods() {
+        const term = searchInput.value.trim().toLowerCase();
+        const sortMode = sortSelect.value;
+
+        let filtered = foodCards.filter(card => {
+            const name = card.dataset.name.toLowerCase();
+            const desc = (card.querySelector('.food-description')?.textContent || '').toLowerCase();
+            return name.includes(term) || desc.includes(term);
+        });
+
+        filtered.sort((a, b) => {
+            const nameA = a.dataset.name.toLowerCase();
+            const nameB = b.dataset.name.toLowerCase();
+            const priceA = Number(a.dataset.price);
+            const priceB = Number(b.dataset.price);
+            switch (sortMode) {
+                case 'name-asc': return nameA.localeCompare(nameB);
+                case 'name-desc': return nameB.localeCompare(nameA);
+                case 'price-asc': return priceA - priceB;
+                case 'price-desc': return priceB - priceA;
+                default: return foodCards.indexOf(a) - foodCards.indexOf(b);
+            }
+        });
+
+        foodCards.forEach(card => card.style.display = 'none');
+        filtered.forEach(card => {
+            card.style.display = 'flex';
+            foodGrid.appendChild(card);
+        });
+
+        visibleCount.textContent = filtered.length;
+        emptyState.style.display = filtered.length === 0 ? 'block' : 'none';
+        foodGrid.style.display = filtered.length === 0 ? 'none' : 'grid';
+    }
+
+    searchInput.addEventListener('input', updateFoods);
+    sortSelect.addEventListener('change', updateFoods);
+
+    resetFilters.addEventListener('click', () => {
+        searchInput.value = '';
+        sortSelect.value = 'default';
+        updateFoods();
+        searchInput.focus();
+    });
+</script>
+<% }) -%>

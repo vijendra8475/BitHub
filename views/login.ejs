@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Login | BiteHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --orange: #e9632e;
+            --orange-dark: #c94b1c;
+            --cream: #fffaf4;
+            --white: #ffffff;
+            --ink: #282421;
+            --muted: #817970;
+            --border: #eee4d9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .brand span {
+            color: var(--ink);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color .2s;
+        }
+
+        .back-link:hover {
+            color: var(--orange);
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 970px;
+            min-height: 530px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(53, 38, 24, .09);
+        }
+
+        .login-visual {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 42px;
+            color: white;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(29, 24, 19, .05) 5%,
+                    rgba(29, 24, 19, .82) 100%
+                ),
+                url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85')
+                center / cover no-repeat;
+        }
+
+        .visual-badge {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .visual-badge i {
+            margin-right: 7px;
+            color: #ffd1b9;
+        }
+
+        .login-visual h2 {
+            max-width: 360px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 3.2vw, 43px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .login-visual p {
+            max-width: 330px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, .83);
+        }
+
+        .login-form-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px 45px;
+        }
+
+        .form-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 16px;
+            background: #fff0e7;
+            color: var(--orange);
+            font-size: 22px;
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .login-form-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap > i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #a49a8e;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 51px;
+            padding: 0 45px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fffdfa;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .form-control::placeholder {
+            color: #b0a69b;
+        }
+
+        .form-control:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(233, 99, 46, .1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 5px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 11px;
+            background: var(--orange);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .login-btn:hover {
+            background: var(--orange-dark);
+            transform: translateY(-1px);
+        }
+
+        .login-btn i {
+            margin-left: 9px;
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .secure-note i {
+            color: #4b936b;
+        }
+
+        .footer {
+            padding: 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                padding: 18px 6%;
+            }
+
+            .main {
+                padding: 30px 16px;
+            }
+
+            .login-wrapper {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .login-visual {
+                min-height: 220px;
+                padding: 27px;
+            }
+
+            .visual-badge {
+                top: 17px;
+                left: 20px;
+            }
+
+            .login-visual h2 {
+                font-size: 30px;
+                max-width: 320px;
+            }
+
+            .login-visual p {
+                font-size: 13px;
+            }
+
+            .login-form-section {
+                padding: 35px 27px;
+            }
+
+            .form-icon {
+                margin-bottom: 19px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .login-form-section {
+                padding: 30px 20px;
+            }
+
+            .login-form-section h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">Bite<span>Hub.</span></a>
+        <a href="/" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to home
+        </a>
+    </header>
+
+    <main class="main">
+        <div class="login-wrapper">
+
+            <section class="login-visual">
+                <div class="visual-badge">
+                    <i class="fa-solid fa-utensils"></i>
+                    BiteHub Owner Portal
+                </div>
+
+                <h2>Good food starts with great management.</h2>
+                <p>
+                    Sign in to manage your restaurant, keep track of your
+                    business, and make every customer experience count.
+                </p>
+            </section>
+
+            <section class="login-form-section">
+                <div class="form-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div class="eyebrow">Welcome back</div>
+                <h1>Owner Login</h1>
+                <p class="subtitle">
+                    Enter your registered mobile number and password
+                    to access your owner account.
+                </p>
+
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="mobile"
+                                name="mobile"
+                                placeholder="Enter mobile number"
+                                inputmode="numeric"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        Login to Dashboard
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="secure-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your account access is protected.
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        © <%= new Date().getFullYear() %> BiteHub. All rights reserved.
+    </footer>
+
+    <script>
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            togglePassword.innerHTML = isPassword
+                ? '<i class="fa-regular fa-eye-slash"></i>'
+                : '<i class="fa-regular fa-eye"></i>';
+
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    </script>
+</body>
+</html>

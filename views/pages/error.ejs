@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Error' %> | BiteHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+</head>
+<body class="page-enter">
+    <%- include('../partials/header', { currentPath: '/home', currentUser: null, csrfToken: '' }) %>
+    <main class="main-content">
+        <section class="error-page">
+            <div class="error-card">
+                <span class="error-code"><%= code || 500 %></span>
+                <h1><%= title || 'Something went wrong' %></h1>
+                <p><%= message || 'An unexpected error occurred.' %></p>
+                <a href="<%= backUrl || '/home' %>" class="btn btn-primary">
+                    <i class="fa-solid fa-arrow-left"></i> Go back
+                </a>
+            </div>
+        </section>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js" defer></script>
+</body>
+</html>

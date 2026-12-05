@@ -1,0 +1,51 @@
+<% layout('../layouts/base') -%>
+
+<%- block('body', () => { %>
+<section class="page-header container" data-aos="fade-up">
+    <h1>My Orders</h1>
+    <p>Track your order history and status.</p>
+</section>
+
+<main class="container">
+    <% if (!orders.length) { %>
+    <div class="empty-state card-glass" data-aos="fade-up">
+        <i class="fa-solid fa-receipt"></i>
+        <h2>No Orders Yet</h2>
+        <p>Your order history will appear here.</p>
+        <a href="/menu/veg" class="btn btn-primary">Explore Menu</a>
+    </div>
+    <% } else { %>
+    <div class="orders-list">
+        <% orders.forEach(function(order) { %>
+        <article class="order-card card-glass" data-aos="fade-up">
+            <div class="order-top">
+                <div>
+                    <span class="order-id-label">Order ID</span>
+                    <div class="order-id"><%= order.id %></div>
+                </div>
+                <span class="status <%= order.status %>">
+                    <i class="fa-solid fa-<%= order.status === 'pending' ? 'clock' : (order.status === 'accepted' ? 'circle-check' : 'circle-xmark') %>"></i>
+                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                </span>
+            </div>
+            <div class="order-content">
+                <div class="section-label">Items</div>
+                <div class="items"><%= order.items %></div>
+                <div class="price-box">
+                    <span>Order Total</span>
+                    <strong>₹<%= Number(order.total).toFixed(2) %></strong>
+                </div>
+            </div>
+        </article>
+        <% }) %>
+    </div>
+    <% } %>
+</main>
+<% }) -%>
+
+<% block('scripts', () => { %>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 50 });
+</script>
+<% }) -%>
